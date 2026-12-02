@@ -1,71 +1,46 @@
 @import 'tailwindcss';
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-serif: 'Times New Roman', Times, 'Liberation Serif', serif;
+  --font-sans: 'Times New Roman', Times, 'Liberation Serif', serif;
 
-  --color-ink: #0b1220;
-  --color-paper: #f7f6f2;
-  --color-accent: #0f766e;
-  --color-accent-soft: #ccfbf1;
-  --color-glow: #5eead4;
+  --color-ink: #111827;
+  --color-paper: #fbfaf7;
+  --color-navy: #1f3a5f;
+  --color-navy-soft: #e6ecf3;
+  --color-line: #e3e1da;
+  --color-muted: #6b7280;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
   }
   body {
-    @apply bg-paper text-ink font-sans antialiased;
-    font-feature-settings: 'ss01', 'cv11';
-  }
-  .dark body {
-    @apply bg-ink text-slate-200;
+    @apply bg-paper text-ink font-serif antialiased;
   }
   ::selection {
-    @apply bg-glow/40;
+    @apply bg-navy-soft;
   }
 }
 
 @layer components {
-  .container-x {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-6 sm:px-10;
   }
-  .eyebrow {
-    @apply text-[11px] font-semibold tracking-[0.22em] uppercase text-accent dark:text-glow;
+  .kicker {
+    @apply text-xs tracking-[0.25em] uppercase text-navy;
   }
-  .section-title {
-    @apply font-display text-4xl sm:text-5xl leading-[1.05] tracking-tight text-ink dark:text-white;
+  .h2 {
+    @apply text-3xl sm:text-4xl tracking-tight text-ink;
   }
-  .card {
-    @apply rounded-2xl border border-black/[0.07] bg-white/70 backdrop-blur-sm
-      dark:border-white/[0.08] dark:bg-white/[0.03];
-  }
-  .chip {
-    @apply inline-flex items-center rounded-full border border-black/10 px-2.5 py-0.5 text-[11px] font-medium
-      text-slate-600 dark:border-white/10 dark:text-slate-400;
+  .panel {
+    @apply border border-line bg-white;
   }
   .btn {
-    @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition
-      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+    @apply inline-flex items-center gap-2 px-5 py-2.5 text-[15px] tracking-wide transition;
   }
-  .btn-primary {
-    @apply bg-ink text-white hover:bg-accent dark:bg-white dark:text-ink dark:hover:bg-glow;
-  }
-  .btn-ghost {
-    @apply border border-black/15 hover:border-ink dark:border-white/15 dark:hover:border-white;
-  }
-}
-
-.grain {
-  background-image: radial-gradient(rgba(15, 118, 110, 0.12) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-.dark .grain {
-  background-image: radial-gradient(rgba(94, 234, 212, 0.1) 1px, transparent 1px);
 }
 
 @media (prefers-reduced-motion: reduce) {

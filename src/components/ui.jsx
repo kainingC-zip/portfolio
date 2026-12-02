@@ -1,27 +1,30 @@
 import { motion, useReducedMotion } from 'framer-motion'
 
-export function Reveal({ children, delay = 0, className = '', as = 'div' }) {
+export function Reveal({ children, delay = 0, className = '' }) {
   const reduce = useReducedMotion()
-  const M = motion[as]
   return (
-    <M
+    <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 18 }}
+      initial={reduce ? false : { opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
-    </M>
+    </motion.div>
   )
 }
 
-export function SectionHeader({ eyebrow, title, children }) {
+export function Section({ id, kicker, title, children, className = '' }) {
   return (
-    <Reveal className="mb-12 max-w-2xl">
-      <p className="eyebrow mb-4">{eyebrow}</p>
-      <h2 className="section-title">{title}</h2>
-      {children && <p className="mt-5 text-slate-600 dark:text-slate-400 leading-relaxed">{children}</p>}
-    </Reveal>
+    <section id={id} className={`border-t border-line py-20 sm:py-24 ${className}`}>
+      <div className="wrap">
+        <Reveal className="mb-12 flex items-baseline gap-6">
+          <span className="kicker">{kicker}</span>
+          <h2 className="h2">{title}</h2>
+        </Reveal>
+        {children}
+      </div>
+    </section>
   )
 }

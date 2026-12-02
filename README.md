@@ -1,4 +1,4 @@
-# Kelly Chuang — Portfolio
+# Kaining Chuang — Portfolio
 
 Live: https://kainingc-zip.github.io/portfolio/
 
@@ -10,6 +10,7 @@ All text (profile, experience, projects, skills, education) lives in **`src/cont
 Edit it, commit, push to `main` — GitHub Actions builds and deploys automatically.
 
 - LinkedIn button: set `profile.linkedin` to your profile URL.
+- Photo: put it in `public/` and set `profile.photo`.
 - CV button: put the PDF in `public/` and set `profile.cv` to its filename.
 
 ## Local development

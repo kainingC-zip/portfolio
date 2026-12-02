@@ -1,59 +1,64 @@
-// Small illustrative visuals for each project card (no real/confidential data).
-const tone = {
-  high: 'fill-rose-400/90',
-  warn: 'fill-amber-300/90',
-  ok: 'fill-teal-400/80',
-}
+// Illustrative visuals for project cards (no real or confidential data).
+const NAVY = '#1f3a5f'
+const MID = '#7d93ad'
+const LIGHT = '#d5dde7'
+const RED = '#b5544b'
+const AMBER = '#c9a24a'
+const MUTED = '#6b7280'
 
 function Heatmap() {
   const rows = [
-    [9, 8, 6, 4, 3, 2.8],
-    [5.5, 4.9, 3.2, 2.6, 2.3, 4.1],
-    [11, 11, 10, 10.9, 11.5, 12],
-    [8.9, 7.6, 6.8, 8.2, 8.8, 9.4],
-    [10, 9, 8.3, 6.7, 5.4, 3.6],
+    [9, 8, 6, 4, 3, 2.8, 2.4],
+    [5.5, 4.9, 3.2, 2.6, 2.3, 4.1, 5],
+    [11, 11, 10, 10.9, 11.5, 12, 12.7],
+    [8.9, 7.6, 6.8, 8.2, 8.8, 9.4, 9.1],
+    [10, 9, 8.3, 6.7, 5.4, 3.6, 2.9],
   ]
-  const c = (v) => (v < 4 ? tone.high : v < 8 ? tone.warn : tone.ok)
+  const c = (v) => (v < 4 ? NAVY : v < 8 ? MID : LIGHT)
   return (
-    <svg viewBox="0 0 240 130" className="h-full w-full" aria-hidden>
-      {rows.map((r, y) => r.map((v, x) => (
-        <rect key={`${x}${y}`} x={20 + x * 35} y={12 + y * 22} width="31" height="18" rx="3" className={c(v)} />
-      )))}
+    <svg viewBox="0 0 300 130" className="h-full w-full" aria-hidden>
+      {['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7'].map((w, x) => (
+        <text key={w} x={68 + x * 33 + 15} y="10" textAnchor="middle" fontSize="9" fill={MUTED}>{w}</text>
+      ))}
+      {rows.map((r, y) => (
+        <g key={y}>
+          <text x="0" y={30 + y * 22} fontSize="9" fill={MUTED}>MAT-{40217 + y * 911}</text>
+          {r.map((v, x) => <rect key={x} x={68 + x * 33} y={17 + y * 22} width="30" height="18" fill={c(v)} />)}
+        </g>
+      ))}
     </svg>
   )
 }
 
 function Pipeline() {
   return (
-    <svg viewBox="0 0 240 130" className="h-full w-full" aria-hidden fill="none">
-      {[['FBA', 22], ['Ledger', 70], ['FX / Tax', 118]].map(([t, y], i) => (
+    <svg viewBox="0 0 300 130" className="h-full w-full" aria-hidden fill="none">
+      {[['Amazon FBA', 25], ['Finance ledger', 65], ['FX & tax', 105]].map(([t, y]) => (
         <g key={t}>
-          <rect x="14" y={y - 14} width="62" height="24" rx="6" className="fill-white stroke-slate-300 dark:fill-white/5 dark:stroke-white/15" />
-          <text x="45" y={y + 2} textAnchor="middle" className="fill-slate-500 text-[9px] font-medium">{t}</text>
-          <path d={`M76 ${y - 2} C 110 ${y - 2}, 110 65, 140 65`} className="stroke-teal-500/60 dark:stroke-teal-300/50" strokeWidth="1.5" strokeDasharray="3 3">
-            <animate attributeName="stroke-dashoffset" from="12" to="0" dur={`${1 + i * 0.2}s`} repeatCount="indefinite" />
-          </path>
+          <rect x="0" y={y - 12} width="84" height="24" stroke={MID} fill="white" />
+          <text x="42" y={y + 4} textAnchor="middle" fontSize="10" fill={MUTED}>{t}</text>
+          <path d={`M84 ${y} C 125 ${y}, 125 65, 160 65`} stroke={MID} />
         </g>
       ))}
-      <rect x="140" y="47" width="40" height="36" rx="8" className="fill-teal-600 dark:fill-teal-400" />
-      <text x="160" y="69" textAnchor="middle" className="fill-white text-[10px] font-bold dark:fill-slate-900">py</text>
-      <path d="M180 65 H 200" className="stroke-teal-600 dark:stroke-teal-300" strokeWidth="1.5" />
-      <text x="220" y="62" textAnchor="middle" className="fill-slate-700 font-mono text-[11px] font-semibold dark:fill-white">5 min</text>
-      <text x="220" y="76" textAnchor="middle" className="fill-slate-400 font-mono text-[8px] line-through">4 hrs</text>
+      <rect x="160" y="47" width="56" height="36" fill={NAVY} />
+      <text x="188" y="69" textAnchor="middle" fontSize="11" fill="white">Python</text>
+      <path d="M216 65 H 236" stroke={NAVY} />
+      <text x="268" y="62" textAnchor="middle" fontSize="15" fill={NAVY}>5 min</text>
+      <text x="268" y="80" textAnchor="middle" fontSize="10" fill={MUTED} textDecoration="line-through">4 hrs</text>
     </svg>
   )
 }
 
 function Traffic() {
-  const items = [['Yarn A', 'high'], ['Dye B', 'warn'], ['Fabric C', 'ok'], ['Thread D', 'ok'], ['Zip E', 'warn']]
+  const items = [['Yarn', RED, 0.2], ['Dye', AMBER, 0.5], ['Fabric', NAVY, 0.9], ['Thread', NAVY, 0.8], ['Zips', AMBER, 0.45]]
   return (
-    <svg viewBox="0 0 240 130" className="h-full w-full" aria-hidden>
-      {items.map(([n, t], i) => (
-        <g key={n} transform={`translate(30 ${14 + i * 22})`}>
-          <circle cx="6" cy="7" r="6" className={tone[t]} />
-          <text x="20" y="11" className="fill-slate-500 text-[9px]">{n}</text>
-          <rect x="70" y="3" width="110" height="8" rx="4" className="fill-black/5 dark:fill-white/10" />
-          <rect x="70" y="3" width={t === 'high' ? 22 : t === 'warn' ? 58 : 100} height="8" rx="4" className={tone[t]} />
+    <svg viewBox="0 0 300 130" className="h-full w-full" aria-hidden>
+      {items.map(([n, col, w], i) => (
+        <g key={n} transform={`translate(10 ${8 + i * 24})`}>
+          <circle cx="6" cy="8" r="6" fill={col} />
+          <text x="22" y="12" fontSize="11" fill={MUTED}>{n}</text>
+          <rect x="80" y="3" width="190" height="10" fill="#eceae4" />
+          <rect x="80" y="3" width={190 * w} height="10" fill={col} opacity="0.85" />
         </g>
       ))}
     </svg>
@@ -62,32 +67,20 @@ function Traffic() {
 
 function Breakeven() {
   return (
-    <svg viewBox="0 0 240 130" className="h-full w-full" aria-hidden fill="none">
-      <path d="M24 110 H 224 M24 110 V 14" className="stroke-slate-300 dark:stroke-white/15" />
-      <path d="M24 92 L 220 30" className="stroke-slate-400 dark:stroke-slate-500" strokeWidth="2" />
-      <path d="M24 70 C 90 66, 140 52, 220 18" className="stroke-teal-600 dark:stroke-teal-300" strokeWidth="2" />
-      <circle cx="118" cy="62" r="5" className="fill-amber-300 stroke-white dark:stroke-ink" strokeWidth="2" />
-      <text x="126" y="80" className="fill-slate-500 text-[9px]">break-even</text>
-      <text x="168" y="54" className="fill-slate-400 text-[8px]">Direct</text>
-      <text x="150" y="16" className="fill-teal-600 text-[8px] dark:fill-teal-300">Overseas WH</text>
+    <svg viewBox="0 0 300 130" className="h-full w-full" aria-hidden fill="none">
+      <path d="M30 115 H 290 M30 115 V 8" stroke={LIGHT} />
+      <path d="M30 95 L 285 30" stroke={MID} strokeWidth="1.5" />
+      <path d="M30 72 C 110 68, 180 52, 285 14" stroke={NAVY} strokeWidth="2" />
+      <circle cx="146" cy="62" r="4.5" fill="white" stroke={NAVY} strokeWidth="2" />
+      <text x="150" y="84" fontSize="10" fill={MUTED}>break-even</text>
+      <text x="240" y="50" fontSize="10" fill={MID}>Direct shipping</text>
+      <text x="200" y="16" fontSize="10" fill={NAVY}>Overseas warehouse</text>
+      <text x="290" y="127" textAnchor="end" fontSize="9" fill={MUTED}>volume →</text>
     </svg>
   )
 }
 
-function Phone() {
-  return (
-    <svg viewBox="0 0 240 130" className="h-full w-full" aria-hidden>
-      <rect x="88" y="8" width="64" height="118" rx="12" className="fill-white stroke-slate-300 dark:fill-white/5 dark:stroke-white/15" />
-      <text x="120" y="34" textAnchor="middle" className="fill-slate-700 font-mono text-[12px] font-semibold dark:fill-white">£412</text>
-      {[60, 38, 26, 18].map((w, i) => (
-        <rect key={i} x="98" y={46 + i * 12} width={w * 0.73} height="6" rx="3" className={['fill-teal-500', 'fill-sky-400', 'fill-amber-300', 'fill-rose-300'][i]} />
-      ))}
-      <rect x="98" y="102" width="44" height="12" rx="6" className="fill-ink dark:fill-teal-400" />
-    </svg>
-  )
-}
-
-const map = { heatmap: Heatmap, pipeline: Pipeline, traffic: Traffic, breakeven: Breakeven, phone: Phone }
+const map = { heatmap: Heatmap, pipeline: Pipeline, traffic: Traffic, breakeven: Breakeven }
 
 export default function ProjectVisual({ kind }) {
   const V = map[kind] ?? Heatmap
