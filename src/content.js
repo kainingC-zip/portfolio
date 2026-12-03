@@ -35,13 +35,6 @@ export const timeline = {
 
 export const projects = [
   {
-    title: 'Global Material Risk Dashboard',
-    org: 'Micron · Celonis',
-    visual: 'heatmap',
-    text: 'One weekly Weeks-of-Supply view of 900+ materials, replacing four separate systems.',
-    link: { label: 'Mockup', href: 'https://kainingc-zip.github.io/wos-risk-dashboard-celonis/' },
-  },
-  {
     title: 'FBA Reconciliation Pipeline',
     org: 'FORA Care · Python, SQL',
     visual: 'pipeline',
@@ -75,4 +68,31 @@ export const toolkit = {
     { name: 'Agile Delivery', used: [1, 0, 1, 0] },
     { name: 'UAT / Validation', used: [1, 1, 0, 0] },
   ],
+}
+
+// Micron case study — method only. Chart data is ILLUSTRATIVE (real data is confidential).
+export const caseStudy = {
+  org: 'Micron Technology · Front-End Inbound Supply Management · 2026',
+  title: 'Material Risk Dashboard',
+  summary: 'From fragmented shortage signals to one shared, forward-looking risk view in Celonis.',
+  questions: [
+    ['Identify', 'Which materials are at risk?'],
+    ['Prioritise', 'How severe is the risk?'],
+    ['Investigate', 'Where does it come from?'],
+  ],
+  steps: ['Understand', 'Consolidate', 'Define', 'Build', 'Validate'],
+  bands: [
+    { name: 'Critical', rule: 'WoS < 0', from: -4, to: 0 },
+    { name: 'High', rule: '0 – 4', from: 0, to: 4 },
+    { name: 'Medium', rule: '4 – 8', from: 4, to: 8 },
+    { name: 'Low', rule: 'WoS ≥ 8', from: 8, to: 12 },
+  ],
+  weeks: ['W33', 'W34', 'W35', 'W36', 'W37', 'W38', 'W39', 'W40'],
+  scenarios: [
+    { name: 'Plant A', verdict: 'Getting worse', note: 'Falls every week and turns negative — no incoming supply.', wos: [5.8, 4.9, 3.9, 2.8, 1.9, 0.8, -0.6, -1.7] },
+    { name: 'Plant B', verdict: 'Getting better', note: 'Incoming supply lands and lifts it into the low-risk band.', wos: [2.6, 9.4, 9.0, 8.7, 8.5, 8.3, 8.6, 8.9] },
+    { name: 'Plant C', verdict: 'Better, then worse', note: 'A delivery lifts it briefly, then it slides back below zero.', wos: [1.2, 4.6, 3.6, 2.5, 1.5, 0.4, -0.8, -1.9] },
+  ],
+  outcome: 'From reactive to proactive: one population, one definition of “urgent”, and investigation that starts immediately.',
+  link: { label: 'Public mockup', href: 'https://kainingc-zip.github.io/wos-risk-dashboard-celonis/' },
 }

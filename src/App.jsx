@@ -1,6 +1,7 @@
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Impact from './components/Impact'
+import CaseStudy from './components/CaseStudy'
 import Timeline from './components/Timeline'
 import Projects from './components/Projects'
 import Toolkit from './components/Toolkit'
@@ -32,6 +33,7 @@ export default function App() {
       <main>
         <Hero />
         <Impact />
+        <CaseStudy />
         <Timeline />
         <Projects />
         <Toolkit />

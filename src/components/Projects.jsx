@@ -4,11 +4,11 @@ import ProjectVisual from './ProjectVisual'
 
 export default function Projects() {
   return (
-    <Section id="work" kicker="03" title="Selected work">
-      <div className="grid gap-6 sm:grid-cols-2">
+    <Section id="work" kicker="04" title="Selected work">
+      <div className="grid gap-6 md:grid-cols-3">
         {projects.map((p, i) => (
           <Reveal key={p.title} delay={(i % 2) * 0.08} className="panel group flex flex-col">
-            <div className="aspect-[16/8] border-b border-line bg-[#f4f3ef] p-6">
+            <div className="aspect-[16/9] border-b border-line bg-[#f4f3ef] p-6">
               <div className="h-full transition duration-500 group-hover:scale-[1.02]">
                 <ProjectVisual kind={p.visual} />
               </div>

@@ -5,7 +5,7 @@ import { Section } from './ui'
 export default function Toolkit() {
   const { places, tools } = toolkit
   return (
-    <Section id="toolkit" kicker="04" title="Toolkit">
+    <Section id="toolkit" kicker="05" title="Toolkit">
       <div className="panel overflow-x-auto">
         <table className="w-full min-w-[520px] border-collapse text-[15px]">
           <thead>

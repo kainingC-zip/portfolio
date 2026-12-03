@@ -13,7 +13,7 @@ export default function Timeline() {
   for (let y = Math.ceil(start); y <= Math.floor(end); y++) years.push(y)
 
   return (
-    <Section id="timeline" kicker="02" title="Timeline">
+    <Section id="timeline" kicker="03" title="Timeline">
       <div ref={ref} className="panel p-6 sm:p-8">
         <div className="grid grid-cols-[minmax(0,8rem)_1fr] gap-x-3 sm:grid-cols-[15rem_1fr] sm:gap-x-8">
           {/* year axis */}
