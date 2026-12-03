@@ -85,12 +85,13 @@ export default function CaseStudy() {
         </div>
         <div className="p-5 sm:p-8">
           <WosChart s={s} />
-          <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3">
+          <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
             <AnimatePresence mode="wait">
-              <motion.p key={active} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.25 }} className="text-[17px]">
-                {s.note}
-              </motion.p>
+              <motion.div key={active} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.25 }}>
+                <p className="text-[17px]">{s.note}</p>
+                <p className="mt-2 text-[15px] text-navy"><span className="text-xs tracking-[0.18em] uppercase">Action&nbsp;&nbsp;</span>{s.action}</p>
+              </motion.div>
             </AnimatePresence>
             <span className="text-xs italic text-muted">Illustrative data</span>
           </div>
@@ -113,6 +114,36 @@ export default function CaseStudy() {
           ))}
         </ol>
       </Reveal>
+
+      {/* How a supply manager uses it + challenge */}
+      <div className="mt-16 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+        <Reveal className="panel p-6 sm:p-8">
+          <p className="text-xs tracking-[0.2em] uppercase text-muted">How a supply manager uses it</p>
+          <ol className="mt-6 space-y-4">
+            {cs.drill.map((d, i) => (
+              <li key={d.step} className="grid grid-cols-[1.5rem_1fr] items-center gap-3">
+                <span className="text-sm text-navy">{i + 1}</span>
+                <div>
+                  <div className="relative h-9 bg-[#f4f3ef]">
+                    <motion.div className="absolute inset-y-0 left-0 bg-navy" style={{ opacity: 0.14 + i * 0.12 }}
+                      initial={{ width: 0 }} whileInView={{ width: `${d.w}%` }} viewport={{ once: true }}
+                      transition={{ duration: 0.8, delay: 0.15 * i, ease: [0.22, 1, 0.36, 1] }} />
+                    <span className="absolute inset-y-0 left-3 flex items-center text-[15px] text-ink">
+                      <span className="px-1">{d.step}</span>
+                    </span>
+                  </div>
+                  <div className="mt-1 text-xs text-muted">{d.hint}</div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
+        <Reveal delay={0.1} className="flex flex-col border-l-2 border-navy bg-white p-6 sm:p-8">
+          <p className="text-xs tracking-[0.2em] uppercase text-muted">Challenge</p>
+          <h4 className="mt-3 text-2xl leading-snug">{cs.challenge.title}</h4>
+          <p className="mt-3 leading-relaxed text-muted">{cs.challenge.text}</p>
+        </Reveal>
+      </div>
 
       <Reveal className="mt-14 flex flex-col justify-between gap-6 border-t border-line pt-8 md:flex-row md:items-center">
         <p className="max-w-2xl text-xl leading-relaxed">{cs.outcome}</p>

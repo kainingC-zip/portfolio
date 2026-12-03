@@ -25,7 +25,7 @@ export const timeline = {
   end: 2027.75,
   rows: [
     { label: 'Univ. of Manchester', sub: 'MSc OPSCM', from: 2026.67, to: 2027.67, kind: 'edu' },
-    { label: 'Micron', sub: 'Supply Mgmt Intern', from: 2026.5, to: 2026.67, kind: 'work' },
+    { label: 'Micron', sub: 'Intern – Supply Manager', from: 2026.5, to: 2026.67, kind: 'work' },
     { label: 'FORA Care', sub: 'Data & Ops Intern', from: 2025.42, to: 2025.75, kind: 'work' },
     { label: 'NTHU Industry Project', sub: 'Project Lead', from: 2023.67, to: 2024.5, kind: 'work' },
     { label: 'Fudan University', sub: 'Research', from: 2023.42, to: 2023.67, kind: 'work' },
@@ -72,7 +72,7 @@ export const toolkit = {
 
 // Micron case study — method only. Chart data is ILLUSTRATIVE (real data is confidential).
 export const caseStudy = {
-  org: 'Micron Technology · Front-End Inbound Supply Management · 2026',
+  org: 'Micron Technology · Intern – Supply Manager, FE ISM · Taiwan · 2026',
   title: 'Material Risk Dashboard',
   summary: 'From fragmented shortage signals to one shared, forward-looking risk view in Celonis.',
   questions: [
@@ -89,10 +89,21 @@ export const caseStudy = {
   ],
   weeks: ['W33', 'W34', 'W35', 'W36', 'W37', 'W38', 'W39', 'W40'],
   scenarios: [
-    { name: 'Plant A', verdict: 'Getting worse', note: 'Falls every week and turns negative — no incoming supply.', wos: [5.8, 4.9, 3.9, 2.8, 1.9, 0.8, -0.6, -1.7] },
-    { name: 'Plant B', verdict: 'Getting better', note: 'Incoming supply lands and lifts it into the low-risk band.', wos: [2.6, 9.4, 9.0, 8.7, 8.5, 8.3, 8.6, 8.9] },
-    { name: 'Plant C', verdict: 'Better, then worse', note: 'A delivery lifts it briefly, then it slides back below zero.', wos: [1.2, 4.6, 3.6, 2.5, 1.5, 0.4, -0.8, -1.9] },
+    { name: 'Plant A', verdict: 'Getting worse', note: 'Falls every week and turns negative — no incoming supply.', action: 'Confirm incoming shipments and the supply plan before it becomes a shortage.', wos: [5.8, 4.9, 3.9, 2.8, 1.9, 0.8, -0.6, -1.7] },
+    { name: 'Plant B', verdict: 'Getting better', note: 'Incoming supply lands and lifts it into the low-risk band.', action: 'No action yet — watch how long the supply lasts.', wos: [2.6, 9.4, 9.0, 8.7, 8.5, 8.3, 8.6, 8.9] },
+    { name: 'Plant C', verdict: 'Better, then worse', note: 'A delivery lifts it briefly, then it slides back below zero.', action: 'Supply helps but is not enough — review the overall supply plan.', wos: [1.2, 4.6, 3.6, 2.5, 1.5, 0.4, -0.8, -1.9] },
   ],
+  // How a supply manager narrows the population (widths are illustrative)
+  drill: [
+    { step: 'All materials in scope', hint: 'False alerts off by default, one filter away', w: 100 },
+    { step: 'Filter to my fab', hint: 'KPIs, heat map and reasons update together', w: 64 },
+    { step: 'High risk or negative within 4 weeks', hint: 'What needs attention first', w: 36 },
+    { step: 'Click one reason code', hint: 'The materials to act on, as a group', w: 16 },
+  ],
+  challenge: {
+    title: 'When the numbers did not match',
+    text: 'Weeks of Supply in Celonis disagreed with the existing Tableau report. A line-by-line check with the Celonis specialist showed the logic was right — the gap was data refresh timing.',
+  },
   outcome: 'From reactive to proactive: one population, one definition of “urgent”, and investigation that starts immediately.',
   link: { label: 'Public mockup', href: 'https://kainingc-zip.github.io/wos-risk-dashboard-celonis/' },
 }
