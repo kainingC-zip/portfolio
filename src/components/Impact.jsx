@@ -43,7 +43,7 @@ function TimeBars({ d }) {
   return (
     <svg ref={ref} viewBox="0 0 240 140" className="h-full w-full" role="img" aria-label={`${d.before} minutes manually versus ${d.after} minutes automated`}>
       {rows.map(([name, val, col], i) => {
-        const w = Math.max(4, (val / d.before) * 200)
+        const w = Math.max(4, (val / d.before) * 165)
         return (
           <g key={name} transform={`translate(0 ${20 + i * 62})`}>
             <text x="0" y="0" className="fill-[#6b7280] text-[12px]">{name}</text>

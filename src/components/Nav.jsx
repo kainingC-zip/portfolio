@@ -24,7 +24,7 @@ export default function Nav() {
         <a href="#top" className="text-lg tracking-wide">{profile.name}</a>
         <div className="flex gap-5 text-[15px] text-muted sm:gap-8">
           {links.map(([l, h]) => (
-            <a key={h} href={h} className={`hover:text-ink ${h === '#timeline' || h === '#impact' ? 'hidden sm:inline' : ''}`}>{l}</a>
+            <a key={h} href={h} className={`hover:text-ink ${h === '#timeline' || h === '#impact' || h === '#case' ? 'hidden sm:inline' : ''}`}>{l}</a>
           ))}
         </div>
       </nav>

@@ -6,7 +6,21 @@ export default function Toolkit() {
   const { places, tools } = toolkit
   return (
     <Section id="toolkit" kicker="05" title="Toolkit">
-      <div className="panel overflow-x-auto">
+      {/* phones: list with tags */}
+      <ul className="panel divide-y divide-line md:hidden">
+        {tools.map((t) => (
+          <li key={t.name} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-5 py-3">
+            <span className="text-[16px]">{t.name}</span>
+            <span className="flex flex-wrap gap-1.5">
+              {places.filter((_, i) => t.used[i]).map((p) => (
+                <span key={p} className="bg-navy-soft px-2 py-0.5 text-xs text-navy">{p}</span>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
+      {/* tablet/desktop: matrix */}
+      <div className="panel hidden overflow-x-auto md:block">
         <table className="w-full min-w-[520px] border-collapse text-[15px]">
           <thead>
             <tr className="border-b border-line">

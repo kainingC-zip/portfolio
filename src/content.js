@@ -9,6 +9,20 @@ export const profile = {
   cv: '', // put a PDF in /public and set its filename to show the button
   // Put your photo in /public (e.g. photo.jpg, portrait 4:5) and set the filename here
   photo: '',
+  location: 'Manchester, UK',
+  pitch: 'I turn fragmented operations data into tools supply teams actually use.',
+  // At-a-glance facts on the cover
+  facts: [
+    ['Now', 'MSc Operations, Project & Supply Chain Mgmt', 'University of Manchester · 2026–27'],
+    ['Latest', 'Intern – Supply Manager, FE ISM', 'Micron Technology · 2026'],
+    ['Toolkit', 'Celonis · Python · SQL · Power BI', 'MRP · Safety stock · WoS'],
+    ['Open to', '2027 graduate roles', 'Supply chain · Operations · Planning'],
+  ],
+  headline: [
+    ['900+', 'materials in one risk view'],
+    ['−98%', 'manual reporting time'],
+    ['100%', 'pilot adoption'],
+  ],
 }
 
 // Four headline results, each drawn as a chart

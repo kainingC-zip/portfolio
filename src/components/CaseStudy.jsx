@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { caseStudy as cs } from '../content'
 import { Section, Reveal } from './ui'
@@ -7,8 +7,23 @@ const NAVY = '#1f3a5f'
 const BAND_FILL = { Critical: '#f3dedb', High: '#f6ecd6', Medium: '#eef1f5', Low: '#ffffff' }
 const BAND_TEXT = { Critical: '#9b3d35', High: '#8a6a1f', Medium: '#4b5f78', Low: '#6b7280' }
 
-function WosChart({ s }) {
-  const W = 640, H = 300, L = 44, R = 92, T = 16, B = 32
+function useNarrow() {
+  const q = '(max-width: 639px)'
+  const [n, setN] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches)
+  useEffect(() => {
+    const m = window.matchMedia(q)
+    const on = () => setN(m.matches)
+    m.addEventListener('change', on)
+    return () => m.removeEventListener('change', on)
+  }, [])
+  return n
+}
+
+function WosChart({ s, narrow }) {
+  // Narrow screens get a compact canvas (larger text, band legend moved below the chart)
+  const W = narrow ? 340 : 640, H = narrow ? 230 : 300
+  const L = narrow ? 26 : 44, R = narrow ? 8 : 92, T = 12, B = 28
+  const fs = narrow ? 12 : 11
   const yMin = -4, yMax = 12
   const x = (i) => L + (i * (W - L - R)) / (cs.weeks.length - 1)
   const y = (v) => T + ((yMax - v) / (yMax - yMin)) * (H - T - B)
@@ -20,33 +35,52 @@ function WosChart({ s }) {
       {cs.bands.map((b) => (
         <g key={b.name}>
           <rect x={L} y={y(b.to)} width={W - L - R} height={y(b.from) - y(b.to)} fill={BAND_FILL[b.name]} />
-          <text x={W - R + 10} y={(y(b.to) + y(b.from)) / 2 - 2} fontSize="12" fill={BAND_TEXT[b.name]}>{b.name}</text>
-          <text x={W - R + 10} y={(y(b.to) + y(b.from)) / 2 + 12} fontSize="10" fill="#9ca3af">{b.rule}</text>
+          {!narrow && (
+            <>
+              <text x={W - R + 10} y={(y(b.to) + y(b.from)) / 2 - 2} fontSize="12" fill={BAND_TEXT[b.name]}>{b.name}</text>
+              <text x={W - R + 10} y={(y(b.to) + y(b.from)) / 2 + 12} fontSize="10" fill="#9ca3af">{b.rule}</text>
+            </>
+          )}
         </g>
       ))}
       {[-4, 0, 4, 8, 12].map((v) => (
         <g key={v}>
           <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={v === 0 ? '#9b3d35' : '#e3e1da'} strokeWidth={v === 0 ? 1 : 0.8} strokeDasharray={v === 0 ? '4 3' : ''} />
-          <text x={L - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#6b7280">{v}</text>
+          <text x={L - 6} y={y(v) + 4} textAnchor="end" fontSize={fs} fill="#6b7280">{v}</text>
         </g>
       ))}
       {cs.weeks.map((w, i) => (
-        <text key={w} x={x(i)} y={H - 10} textAnchor="middle" fontSize="11" fill="#6b7280">{w}</text>
+        <text key={w} x={x(i)} y={H - 8} textAnchor="middle" fontSize={fs} fill="#6b7280">{narrow ? w.slice(1) : w}</text>
       ))}
-      <text x="12" y={T + 4} fontSize="10" fill="#9ca3af">WoS</text>
+      {!narrow && <text x="12" y={T + 4} fontSize="10" fill="#9ca3af">WoS</text>}
 
       <motion.path d={d} fill="none" stroke={NAVY} strokeWidth="2.5" strokeLinejoin="round"
         initial={false} animate={{ d }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} />
       {s.wos.map((v, i) => (
-        <motion.circle key={i} r="4.5" fill="white" stroke={v < 0 ? '#9b3d35' : NAVY} strokeWidth="2"
+        <motion.circle key={i} r={narrow ? 4 : 4.5} fill="white" stroke={v < 0 ? '#9b3d35' : NAVY} strokeWidth="2"
           initial={false} animate={{ cx: x(i), cy: y(v) }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} />
       ))}
     </svg>
   )
 }
 
+function BandLegend() {
+  return (
+    <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
+      {cs.bands.map((b) => (
+        <span key={b.name} className="flex items-center gap-2">
+          <span className="inline-block h-3 w-3 border border-line" style={{ background: BAND_FILL[b.name] }} />
+          <span style={{ color: BAND_TEXT[b.name] }}>{b.name}</span>
+          <span className="text-muted">{b.rule}</span>
+        </span>
+      ))}
+    </div>
+  )
+}
+
 export default function CaseStudy() {
   const [active, setActive] = useState(0)
+  const narrow = useNarrow()
   const s = cs.scenarios[active]
 
   return (
@@ -57,11 +91,11 @@ export default function CaseStudy() {
           <h3 className="mt-3 text-4xl tracking-tight sm:text-5xl">{cs.title}</h3>
           <p className="mt-4 max-w-md text-lg leading-relaxed text-muted">{cs.summary}</p>
         </div>
-        <div className="grid grid-cols-3 border-y border-line">
+        <div className="grid border-y border-line sm:grid-cols-3">
           {cs.questions.map(([k, q], i) => (
-            <div key={k} className={`py-5 pr-4 ${i ? 'border-l border-line pl-4' : ''}`}>
+            <div key={k} className={`grid grid-cols-[2rem_7rem_1fr] items-baseline py-3 sm:block sm:py-5 sm:pr-4 ${i ? 'border-t border-line sm:border-t-0 sm:border-l sm:pl-4' : ''}`}>
               <div className="text-sm text-navy">0{i + 1}</div>
-              <div className="mt-1 text-xl">{k}</div>
+              <div className="text-lg sm:mt-1 sm:text-xl">{k}</div>
               <div className="mt-1 text-sm leading-snug text-muted">{q}</div>
             </div>
           ))}
@@ -73,10 +107,10 @@ export default function CaseStudy() {
         <div className="flex flex-row border-b border-line lg:flex-col lg:border-r lg:border-b-0" role="tablist" aria-label="Scenario">
           {cs.scenarios.map((sc, i) => (
             <button key={sc.name} role="tab" aria-selected={active === i} onClick={() => setActive(i)}
-              className={`flex-1 border-line p-4 text-left transition lg:flex-none lg:border-b lg:p-6 ${i ? 'border-l lg:border-l-0' : ''} ${
+              className={`flex-1 border-line px-3 py-3 text-left sm:p-4 transition lg:flex-none lg:border-b lg:p-6 ${i ? 'border-l lg:border-l-0' : ''} ${
                 active === i ? 'bg-navy text-white' : 'hover:bg-navy-soft'}`}>
-              <div className={`text-xs tracking-[0.18em] uppercase ${active === i ? 'text-white/70' : 'text-muted'}`}>{sc.name}</div>
-              <div className="mt-1 text-lg leading-tight">{sc.verdict}</div>
+              <div className={`text-[10px] tracking-[0.18em] uppercase sm:text-xs ${active === i ? 'text-white/70' : 'text-muted'}`}>{sc.name}</div>
+              <div className="mt-1 text-[15px] leading-tight sm:text-lg">{sc.verdict}</div>
             </button>
           ))}
           <p className="hidden p-6 text-xs leading-relaxed text-muted lg:block">
@@ -84,7 +118,9 @@ export default function CaseStudy() {
           </p>
         </div>
         <div className="p-5 sm:p-8">
-          <WosChart s={s} />
+          <p className="mb-2 text-xs text-muted sm:hidden">Weeks of Supply by week</p>
+          <WosChart s={s} narrow={narrow} />
+          {narrow && <BandLegend />}
           <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
             <AnimatePresence mode="wait">
               <motion.div key={active} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
@@ -109,7 +145,7 @@ export default function CaseStudy() {
                 transition={{ delay: 0.12 * i, type: 'spring', stiffness: 260, damping: 18 }}>
                 {i + 1}
               </motion.span>
-              <span className="mt-3 text-[12px] sm:text-lg">{st}</span>
+              <span className="mt-3 text-[11px] tracking-tight sm:text-lg sm:tracking-normal">{st}</span>
             </li>
           ))}
         </ol>
