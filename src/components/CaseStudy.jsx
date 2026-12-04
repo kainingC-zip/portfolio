@@ -30,7 +30,7 @@ function WosChart({ s, narrow }) {
   const d = s.wos.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${y(v)}`).join(' ')
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img"
+    <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full max-w-full" role="img"
       aria-label={`${s.name}: weeks of supply over eight weeks, ${s.verdict.toLowerCase()}`}>
       {cs.bands.map((b) => (
         <g key={b.name}>
@@ -85,13 +85,13 @@ export default function CaseStudy() {
 
   return (
     <Section id="case" kicker="02" title="Case study">
-      <Reveal className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-end">
+      <Reveal className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-end">
         <div>
           <p className="text-xs tracking-[0.2em] uppercase text-muted">{cs.org}</p>
           <h3 className="mt-3 text-4xl tracking-tight sm:text-5xl">{cs.title}</h3>
           <p className="mt-4 max-w-md text-lg leading-relaxed text-muted">{cs.summary}</p>
         </div>
-        <div className="grid border-y border-line sm:grid-cols-3">
+        <div className="grid min-w-0 grid-cols-1 border-y border-line sm:grid-cols-3">
           {cs.questions.map(([k, q], i) => (
             <div key={k} className={`grid grid-cols-[2rem_7rem_1fr] items-baseline py-3 sm:block sm:py-5 sm:pr-4 ${i ? 'border-t border-line sm:border-t-0 sm:border-l sm:pl-4' : ''}`}>
               <div className="text-sm text-navy">0{i + 1}</div>
@@ -103,7 +103,7 @@ export default function CaseStudy() {
       </Reveal>
 
       {/* Interactive WoS chart */}
-      <Reveal delay={0.1} className="panel mt-12 grid lg:grid-cols-[16rem_1fr]">
+      <Reveal delay={0.1} className="panel mt-12 grid grid-cols-1 overflow-hidden lg:grid-cols-[16rem_minmax(0,1fr)]">
         <div className="flex flex-row border-b border-line lg:flex-col lg:border-r lg:border-b-0" role="tablist" aria-label="Scenario">
           {cs.scenarios.map((sc, i) => (
             <button key={sc.name} role="tab" aria-selected={active === i} onClick={() => setActive(i)}
@@ -117,7 +117,7 @@ export default function CaseStudy() {
             Same material, three plants. Weeks of Supply decides which story needs action.
           </p>
         </div>
-        <div className="p-5 sm:p-8">
+        <div className="min-w-0 p-5 sm:p-8">
           <p className="mb-2 text-xs text-muted sm:hidden">Weeks of Supply by week</p>
           <WosChart s={s} narrow={narrow} />
           {narrow && <BandLegend />}
@@ -152,12 +152,12 @@ export default function CaseStudy() {
       </Reveal>
 
       {/* How a supply manager uses it + challenge */}
-      <div className="mt-16 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+      <div className="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-[1.6fr_1fr]">
         <Reveal className="panel p-6 sm:p-8">
           <p className="text-xs tracking-[0.2em] uppercase text-muted">How a supply manager uses it</p>
           <ol className="mt-6 space-y-4">
             {cs.drill.map((d, i) => (
-              <li key={d.step} className="grid grid-cols-[1.5rem_1fr] items-center gap-3">
+              <li key={d.step} className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-3">
                 <span className="text-sm text-navy">{i + 1}</span>
                 <div>
                   <div className="relative h-9 bg-[#f4f3ef]">

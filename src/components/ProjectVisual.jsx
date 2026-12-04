@@ -16,7 +16,7 @@ function Heatmap() {
   ]
   const c = (v) => (v < 4 ? NAVY : v < 8 ? MID : LIGHT)
   return (
-    <svg viewBox="0 0 300 130" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 300 130" className="block h-auto w-full max-w-full" aria-hidden>
       {['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7'].map((w, x) => (
         <text key={w} x={68 + x * 33 + 15} y="10" textAnchor="middle" fontSize="9" fill={MUTED}>{w}</text>
       ))}
@@ -32,7 +32,7 @@ function Heatmap() {
 
 function Pipeline() {
   return (
-    <svg viewBox="0 0 300 130" className="h-full w-full" aria-hidden fill="none">
+    <svg viewBox="0 0 300 130" className="block h-auto w-full max-w-full" aria-hidden fill="none">
       {[['Amazon FBA', 25], ['Finance ledger', 65], ['FX & tax', 105]].map(([t, y]) => (
         <g key={t}>
           <rect x="0" y={y - 12} width="84" height="24" stroke={MID} fill="white" />
@@ -52,7 +52,7 @@ function Pipeline() {
 function Traffic() {
   const items = [['Yarn', RED, 0.2], ['Dye', AMBER, 0.5], ['Fabric', NAVY, 0.9], ['Thread', NAVY, 0.8], ['Zips', AMBER, 0.45]]
   return (
-    <svg viewBox="0 0 300 130" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 300 130" className="block h-auto w-full max-w-full" aria-hidden>
       {items.map(([n, col, w], i) => (
         <g key={n} transform={`translate(10 ${8 + i * 24})`}>
           <circle cx="6" cy="8" r="6" fill={col} />
@@ -67,14 +67,14 @@ function Traffic() {
 
 function Breakeven() {
   return (
-    <svg viewBox="0 0 300 130" className="h-full w-full" aria-hidden fill="none">
+    <svg viewBox="0 0 300 130" className="block h-auto w-full max-w-full" aria-hidden fill="none">
       <path d="M30 115 H 290 M30 115 V 8" stroke={LIGHT} />
       <path d="M30 95 L 285 30" stroke={MID} strokeWidth="1.5" />
       <path d="M30 72 C 110 68, 180 52, 285 14" stroke={NAVY} strokeWidth="2" />
       <circle cx="146" cy="62" r="4.5" fill="white" stroke={NAVY} strokeWidth="2" />
       <text x="150" y="84" fontSize="10" fill={MUTED}>break-even</text>
-      <text x="240" y="50" fontSize="10" fill={MID}>Direct shipping</text>
-      <text x="200" y="16" fontSize="10" fill={NAVY}>Overseas warehouse</text>
+      <text x="288" y="56" textAnchor="end" fontSize="10" fill={MID}>Direct shipping</text>
+      <text x="226" y="12" textAnchor="end" fontSize="10" fill={NAVY}>Overseas warehouse</text>
       <text x="290" y="127" textAnchor="end" fontSize="9" fill={MUTED}>volume →</text>
     </svg>
   )

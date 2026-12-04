@@ -15,7 +15,7 @@ export default function Timeline() {
   return (
     <Section id="timeline" kicker="03" title="Timeline">
       <div ref={ref} className="panel p-6 sm:p-8">
-        <div className="grid grid-cols-[minmax(0,8rem)_1fr] gap-x-3 sm:grid-cols-[15rem_1fr] sm:gap-x-8">
+        <div className="grid grid-cols-[minmax(0,8rem)_minmax(0,1fr)] gap-x-3 sm:grid-cols-[15rem_minmax(0,1fr)] sm:gap-x-8">
           {/* year axis */}
           <div />
           <div className="relative mb-4 h-5 text-xs text-muted">

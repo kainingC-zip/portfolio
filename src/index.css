@@ -17,7 +17,11 @@
     scroll-behavior: smooth;
     scroll-padding-top: 4.5rem;
   }
+  html {
+    overflow-x: clip;
+  }
   body {
+    overflow-x: hidden;
     @apply bg-paper text-ink font-serif antialiased;
   }
   ::selection {

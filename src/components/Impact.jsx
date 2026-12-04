@@ -26,7 +26,7 @@ function Count({ to, seen, suffix = '' }) {
 
 function Tile({ big, label, org, children, delay }) {
   return (
-    <Reveal delay={delay} className="panel flex flex-col p-7">
+    <Reveal delay={delay} className="panel flex min-w-0 flex-col overflow-hidden p-7">
       <div className="h-40 sm:h-44">{children}</div>
       <div className="mt-6 border-t border-line pt-5">
         <div className="text-4xl tracking-tight">{big}</div>
@@ -41,7 +41,7 @@ function TimeBars({ d }) {
   const [ref, seen] = useSeen()
   const rows = [['Manual', d.before, GREY], ['Automated', d.after, NAVY]]
   return (
-    <svg ref={ref} viewBox="0 0 240 140" className="h-full w-full" role="img" aria-label={`${d.before} minutes manually versus ${d.after} minutes automated`}>
+    <svg ref={ref} viewBox="0 0 240 140" className="block h-full w-full max-w-full" role="img" aria-label={`${d.before} minutes manually versus ${d.after} minutes automated`}>
       {rows.map(([name, val, col], i) => {
         const w = Math.max(4, (val / d.before) * 165)
         return (
@@ -64,7 +64,7 @@ function Merge({ d }) {
   const [ref, seen] = useSeen()
   const ys = [16, 50, 84, 118]
   return (
-    <svg ref={ref} viewBox="0 0 240 140" className="h-full w-full" role="img" aria-label={`${d.sources} systems merged into one view`}>
+    <svg ref={ref} viewBox="0 0 240 140" className="block h-full w-full max-w-full" role="img" aria-label={`${d.sources} systems merged into one view`}>
       {ys.map((y, i) => (
         <g key={y}>
           <rect x="0" y={y - 10} width="56" height="20" fill="none" stroke={GREY} />
@@ -86,7 +86,7 @@ function Ring({ value, caption }) {
   const r = 54
   const c = 2 * Math.PI * r
   return (
-    <svg ref={ref} viewBox="0 0 240 140" className="h-full w-full" role="img" aria-label={`${value} percent`}>
+    <svg ref={ref} viewBox="0 0 240 140" className="block h-full w-full max-w-full" role="img" aria-label={`${value} percent`}>
       <circle cx="120" cy="70" r={r} fill="none" stroke="#eceae4" strokeWidth="12" />
       <motion.circle cx="120" cy="70" r={r} fill="none" stroke={NAVY} strokeWidth="12" transform="rotate(-90 120 70)"
         strokeDasharray={c} initial={{ strokeDashoffset: c }}
@@ -107,7 +107,7 @@ function Gauge({ value }) {
   const r = 80
   const len = Math.PI * r
   return (
-    <svg ref={ref} viewBox="0 0 240 140" className="h-full w-full" role="img" aria-label={`${value} percent accuracy`}>
+    <svg ref={ref} viewBox="0 0 240 140" className="block h-full w-full max-w-full" role="img" aria-label={`${value} percent accuracy`}>
       <path d={`M ${120 - r} 120 A ${r} ${r} 0 0 1 ${120 + r} 120`} fill="none" stroke="#eceae4" strokeWidth="12" />
       <motion.path d={`M ${120 - r} 120 A ${r} ${r} 0 0 1 ${120 + r} 120`} fill="none" stroke={NAVY} strokeWidth="12"
         strokeDasharray={len} initial={{ strokeDashoffset: len }}
@@ -125,7 +125,7 @@ export default function Impact() {
   const { automation: a, consolidation: m, adoption: p, accuracy: q } = impact
   return (
     <Section id="impact" kicker="01" title="Impact">
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <Tile delay={0} big="−98%" label={a.label} org={a.org}><TimeBars d={a} /></Tile>
         <Tile delay={0.08} big={`${m.materials}+`} label={m.label} org={m.org}><Merge d={m} /></Tile>
         <Tile delay={0.16} big={`${p.value}%`} label={`${p.label} (${p.days} days)`} org={p.org}><Ring value={p.value} caption={`${p.days}-day pilot`} /></Tile>
