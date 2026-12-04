@@ -5,7 +5,7 @@ function Photo({ className = '' }) {
   return (
     <div className={`relative overflow-hidden bg-navy-soft ${className}`}>
       {profile.photo ? (
-        <img src={`${import.meta.env.BASE_URL}${profile.photo}`} alt={profile.name} className="h-full w-full object-cover" />
+        <img src={`${import.meta.env.BASE_URL}${profile.photo}`} alt={profile.name} className="h-full w-full object-cover object-top" />
       ) : (
         <div className="flex h-full w-full items-center justify-center">
           <span className="italic text-navy/60" style={{ fontSize: 'clamp(1.75rem, 6vw, 5rem)' }}>KC</span>

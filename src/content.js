@@ -8,7 +8,7 @@ export const profile = {
   linkedin: '', // paste your LinkedIn URL to show the button
   cv: '', // put a PDF in /public and set its filename to show the button
   // Put your photo in /public (e.g. photo.jpg, portrait 4:5) and set the filename here
-  photo: '',
+  photo: 'photo.jpg',
   location: 'Manchester, UK',
   pitch: 'I turn fragmented operations data into tools supply teams actually use.',
   // At-a-glance facts on the cover
